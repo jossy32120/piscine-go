@@ -1,0 +1,25 @@
+#! bin/bash
+
+chmod 401 0
+chmod 402 1
+chmod 604 2
+chmod 510 4
+chmod 460 5
+chmod 460 6
+chmod 501 7
+chmod 604 8
+chmod 402 9
+chmod 401 A
+
+
+touch -t 198601050000 0
+touch -t 198611130001 1
+touch -t 198803050010 2
+touch -h -t 199002160011 3
+touch -t 199010070100 4
+touch -t 199011070101 5
+touch -t 199102080110 6
+touch -t 199103080111 7
+touch -t 199405201000 8
+touch -t 199406101001 9
+touch -t 199504101010 A
