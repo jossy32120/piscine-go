@@ -1,1 +1,2 @@
-ls -Aturp | sed 's/*$//' | tr '\n' ',' | sed 's/,$//'
+#!/bin/bash
+ls -Atup | sed 's/*$//' | tr '\n' ',' | sed 's/,$//'
