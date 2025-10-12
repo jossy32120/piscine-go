@@ -1,0 +1,43 @@
+package piscine
+
+import "github.com/01-edu/z01"
+
+func PrintCombN(n int) {
+	if n <= 0 || n >= 10 {
+		return
+	}
+
+	// Create a slice to store the current combination
+	comb := make([]rune, n)
+	generateCombinations(comb, 0, '0', n)
+}
+
+func generateCombinations(comb []rune, pos int, start rune, n int) {
+	if pos == n {
+		// Print the current combination
+		for i := 0; i < n; i++ {
+			z01.PrintRune(comb[i])
+		}
+
+		// Check if this is the last combination
+		isLast := true
+		for i := 0; i < n; i++ {
+			if comb[i] != rune('9'-n+1+i) {
+				isLast = false
+				break
+			}
+		}
+
+		if !isLast {
+			z01.PrintRune(',')
+			z01.PrintRune(' ')
+		}
+		return
+	}
+
+	// Generate combinations recursively
+	for digit := start; digit <= '9'; digit++ {
+		comb[pos] = digit
+		generateCombinations(comb, pos+1, digit+1, n)
+	}
+}
