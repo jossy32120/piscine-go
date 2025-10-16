@@ -2,42 +2,53 @@ package piscine
 
 func EightQueens() {
 	var positions [8]int
+	for i := 0; i < 8; i++ {
+		positions[i] = -1
+	}
 
-	// Checks if placing a queen at (row, col) is safe
-	var isSafe func(col, row int) bool
-	isSafe = func(col, row int) bool {
-		for c := 0; c < col; c++ {
-			r := positions[c]
-			if r == row || r-c == row-col || r+c == row+col {
-				return false
+	var col int = 0
+	var row int = 0
+
+	for {
+		// Find next row to try
+		found := false
+		for row < 8 {
+			conflict := false
+			for c := 0; c < col; c++ {
+				if positions[c] == row || positions[c]-c == row-col || positions[c]+c == row+col {
+					conflict = true
+					break
+				}
 			}
-		}
-		return true
-	}
-
-	// Prints a solution line (row positions +1, as digits)
-	var printSolution func()
-	printSolution = func() {
-		for i := 0; i < 8; i++ {
-			PrintRune(rune(positions[i] + 1 + '0'))
-		}
-		PrintRune('\n')
-	}
-
-	// Recursive solver placing queen column by column
-	var solve func(col int)
-	solve = func(col int) {
-		if col == 8 {
-			printSolution()
-			return
-		}
-		for row := 0; row < 8; row++ {
-			if isSafe(col, row) {
-				positions[col] = row
-				solve(col + 1)
+			if !conflict {
+				found = true
+				break
 			}
+			row++
+		}
+
+		if found {
+			positions[col] = row
+			col++
+			row = 0
+			if col == 8 {
+				// Print solution inline here (no helper)
+				for i := 0; i < 8; i++ {
+					// Convert digit and print using piscine.PrintRune (must be available)
+					PrintRune(rune(positions[i] + 1 + '0'))
+				}
+				PrintRune('\n')
+				col--
+				row = positions[col] + 1
+				positions[col] = -1
+			}
+		} else {
+			col--
+			if col < 0 {
+				break
+			}
+			row = positions[col] + 1
+			positions[col] = -1
 		}
 	}
-
-	solve(0)
 }
