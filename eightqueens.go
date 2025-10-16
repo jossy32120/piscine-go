@@ -2,20 +2,20 @@ package piscine
 
 func EightQueens() {
 	var positions [8]int
-	var col int = 0
 
-	var isSafe func(col int, row int) bool
-	isSafe = func(col int, row int) bool {
+	// Checks if placing a queen at (row, col) is safe
+	var isSafe func(col, row int) bool
+	isSafe = func(col, row int) bool {
 		for c := 0; c < col; c++ {
-			if positions[c] == row ||
-				positions[c]-c == row-col ||
-				positions[c]+c == row+col {
+			r := positions[c]
+			if r == row || r-c == row-col || r+c == row+col {
 				return false
 			}
 		}
 		return true
 	}
 
+	// Prints a solution line (row positions +1, as digits)
 	var printSolution func()
 	printSolution = func() {
 		for i := 0; i < 8; i++ {
@@ -24,6 +24,7 @@ func EightQueens() {
 		PrintRune('\n')
 	}
 
+	// Recursive solver placing queen column by column
 	var solve func(col int)
 	solve = func(col int) {
 		if col == 8 {
