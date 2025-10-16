@@ -1,0 +1,22 @@
+func IterativeFactorial(nb int) int {
+    // Handle negative numbers
+    if nb < 0 {
+        return 0
+    }
+    
+    // 0! = 1
+    if nb == 0 {
+        return 1
+    }
+    
+    result := 1
+    for i := 1; i <= nb; i++ {
+        // Check for overflow before multiplying
+        if result > (1<<63-1)/int64(i) {
+            return 0
+        }
+        result *= i
+    }
+    
+    return result
+}
