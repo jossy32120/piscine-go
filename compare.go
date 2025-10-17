@@ -11,4 +11,15 @@ func Compare(a, b string) int {
 	for i := 0; i < minLen; i++ {
 		if a[i] < b[i] {
 			return -1
-		} else if a[i] >
+		} else if a[i] > b[i] {
+			return 1
+		}
+	}
+
+	if lenA < lenB {
+		return -1
+	} else if lenA > lenB {
+		return 1
+	}
+	return 0
+}
