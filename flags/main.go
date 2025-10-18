@@ -3,113 +3,74 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
+
+// Function to print the help message
+func printHelp() {
+	fmt.Println("--insert")
+	fmt.Println("  -i")
+	fmt.Println("\tThis flag inserts the string into the string passed as argument.")
+	fmt.Println("--order")
+	fmt.Println("  -o")
+	fmt.Println("\tThis flag will behave like a boolean, if it is called it will order the argument.")
+}
+
+// Bubble sort function to sort the characters in ASCII order
+func bubbleSort(s []rune) {
+	n := len(s)
+	for i := 0; i < n-1; i++ {
+		for j := 0; j < n-i-1; j++ {
+			if s[j] > s[j+1] {
+				s[j], s[j+1] = s[j+1], s[j]
+			}
+		}
+	}
+}
 
 func main() {
 	args := os.Args[1:]
 
-	// If no arguments or help flag
+	// If no arguments or --help / -h flag is provided, print help
 	if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
 		printHelp()
 		return
 	}
 
-	var insertStr string
-	var shouldOrder bool
-	var mainStr string
+	var insertString string
+	var orderFlag bool
+	var inputString string
 
-	// Parse flags
-	i := 0
-	for i < len(args) {
-		arg := args[i]
-
-		if hasPrefix(arg, "--insert=") {
-			insertStr = getValueAfterEqual(arg)
-			i++
-		} else if hasPrefix(arg, "-i=") {
-			insertStr = getValueAfterEqual(arg)
-			i++
-		} else if arg == "--insert" || arg == "-i" {
+	// Parse the flags and arguments
+	for i := 0; i < len(args); i++ {
+		switch args[i] {
+		case "--insert", "-i":
+			// The next argument should be the string to insert
 			if i+1 < len(args) {
-				insertStr = args[i+1]
-				i += 2
+				insertString = args[i+1]
+				i++ // Skip the next argument as it's part of the flag
 			} else {
-				i++
+				fmt.Println("Error: Missing string for --insert flag.")
+				return
 			}
-		} else if arg == "--order" || arg == "-o" {
-			shouldOrder = true
-			i++
-		} else {
-			// This should be the main string (not a flag)
-			mainStr = arg
-			i++
+		case "--order", "-o":
+			// If --order is present, set orderFlag to true
+			orderFlag = true
+		default:
+			// First non-flag argument will be treated as the input string
+			inputString = args[i]
 		}
 	}
 
-	// If no main string found, print help
-	if mainStr == "" {
-		printHelp()
-		return
+	// Apply --insert flag if present
+	if insertString != "" {
+		inputString = insertString + inputString
 	}
 
-	// Insert string if specified
-	result := mainStr
-	if insertStr != "" {
-		result = mainStr + insertStr
-	}
+	// Apply --order flag (sort string in ASCII order)
+	if orderFlag {
+		// Trim spaces from input before sorting
+		inputString = strings.TrimSpace(inputString)
 
-	// Order if specified
-	if shouldOrder {
-		result = sortString(result)
-	}
+		// Convert stri
 
-	fmt.Println(result)
-}
-
-// Custom string functions to replace strings package
-func hasPrefix(s, prefix string) bool {
-	if len(s) < len(prefix) {
-		return false
-	}
-	for i := 0; i < len(prefix); i++ {
-		if s[i] != prefix[i] {
-			return false
-		}
-	}
-	return true
-}
-
-func getValueAfterEqual(s string) string {
-	for i := 0; i < len(s); i++ {
-		if s[i] == '=' {
-			return s[i+1:]
-		}
-	}
-	return ""
-}
-
-// Custom sort function to replace sort package
-func sortString(s string) string {
-	// Convert string to slice of bytes for sorting
-	bytes := []byte(s)
-
-	// Bubble sort
-	for i := 0; i < len(bytes); i++ {
-		for j := i + 1; j < len(bytes); j++ {
-			if bytes[i] > bytes[j] {
-				bytes[i], bytes[j] = bytes[j], bytes[i]
-			}
-		}
-	}
-
-	return string(bytes)
-}
-
-func printHelp() {
-	fmt.Println("--insert")
-	fmt.Println("  -i")
-	fmt.Println("\t This flag inserts the string into the string passed as argument.")
-	fmt.Println("--order")
-	fmt.Println("  -o")
-	fmt.Println("\t This flag will behave like a boolean, if it is called it will order the argument.")
-}
