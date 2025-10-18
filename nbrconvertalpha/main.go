@@ -12,6 +12,11 @@ func main() {
 		args = os.Args[1:]
 	}
 
+	// If no arguments, exit without printing anything
+	if len(args) == 0 {
+		return
+	}
+
 	var result []byte
 	for _, arg := range args {
 		n := 0
