@@ -6,7 +6,6 @@ import (
 )
 
 func main() {
-
 	args := os.Args[1:]
 
 	sort.Strings(args)
