@@ -72,5 +72,14 @@ func main() {
 		// Trim spaces from input before sorting
 		inputString = strings.TrimSpace(inputString)
 
-		// Convert stri
+		// Convert string to a slice of runes (characters)
+		runes := []rune(inputString)
+		// Sort the slice of runes (ASCII order) using bubble sort
+		bubbleSort(runes)
+		// Convert back to string
+		inputString = string(runes)
+	}
 
+	// Print the result
+	fmt.Println(inputString)
+}
