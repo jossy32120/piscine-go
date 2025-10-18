@@ -3,8 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"sort"
-	"strings"
 )
 
 func main() {
@@ -25,17 +23,11 @@ func main() {
 	for i < len(args) {
 		arg := args[i]
 
-		if strings.HasPrefix(arg, "--insert=") {
-			parts := strings.SplitN(arg, "=", 2)
-			if len(parts) == 2 {
-				insertStr = parts[1]
-			}
+		if hasPrefix(arg, "--insert=") {
+			insertStr = getValueAfterEqual(arg)
 			i++
-		} else if strings.HasPrefix(arg, "-i=") {
-			parts := strings.SplitN(arg, "=", 2)
-			if len(parts) == 2 {
-				insertStr = parts[1]
-			}
+		} else if hasPrefix(arg, "-i=") {
+			insertStr = getValueAfterEqual(arg)
 			i++
 		} else if arg == "--insert" || arg == "-i" {
 			if i+1 < len(args) {
@@ -68,12 +60,49 @@ func main() {
 
 	// Order if specified
 	if shouldOrder {
-		chars := strings.Split(result, "")
-		sort.Strings(chars)
-		result = strings.Join(chars, "")
+		result = sortString(result)
 	}
 
 	fmt.Println(result)
+}
+
+// Custom string functions to replace strings package
+func hasPrefix(s, prefix string) bool {
+	if len(s) < len(prefix) {
+		return false
+	}
+	for i := 0; i < len(prefix); i++ {
+		if s[i] != prefix[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func getValueAfterEqual(s string) string {
+	for i := 0; i < len(s); i++ {
+		if s[i] == '=' {
+			return s[i+1:]
+		}
+	}
+	return ""
+}
+
+// Custom sort function to replace sort package
+func sortString(s string) string {
+	// Convert string to slice of bytes for sorting
+	bytes := []byte(s)
+
+	// Bubble sort
+	for i := 0; i < len(bytes); i++ {
+		for j := i + 1; j < len(bytes); j++ {
+			if bytes[i] > bytes[j] {
+				bytes[i], bytes[j] = bytes[j], bytes[i]
+			}
+		}
+	}
+
+	return string(bytes)
 }
 
 func printHelp() {
