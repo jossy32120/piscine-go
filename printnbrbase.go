@@ -1,51 +1,16 @@
 package piscine
 
-import "github.com/01-edu/z01"
-
-func PrintNbrBase(nbr int, base string) {
-	// Check if base is valid
-	if !isValidBase(base) {
-		z01.PrintRune('N')
-		z01.PrintRune('V')
-		return
-	}
-
-	// Handle negative numbers
-	if nbr < 0 {
-		z01.PrintRune('-')
-		// Handle minimum int value edge case
-		if nbr == -9223372036854775808 {
-			// Special handling for min int to avoid overflow
-			PrintNbrBase(-(nbr / len(base)), base)
-			z01.PrintRune(rune(base[-(nbr % len(base))]))
-			return
-		}
-		nbr = -nbr
-	}
-
-	// Convert and print the number
-	if nbr >= len(base) {
-		PrintNbrBase(nbr/len(base), base)
-	}
-	z01.PrintRune(rune(base[nbr%len(base)]))
-}
-
+// isValidBase checks if the base is valid (only unique characters, not empty)
 func isValidBase(base string) bool {
-	// Base must contain at least 2 characters
 	if len(base) < 2 {
 		return false
 	}
-
-	// Check for duplicate characters and + or -
 	seen := make(map[rune]bool)
-	for _, char := range base {
-		if char == '+' || char == '-' {
+	for _, c := range base {
+		if seen[c] {
 			return false
 		}
-		if seen[char] {
-			return false
-		}
-		seen[char] = true
+		seen[c] = true
 	}
 	return true
 }
