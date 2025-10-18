@@ -1,12 +1,9 @@
 package main
 
-import (
-	"fmt"
-	"os"
-)
+import "os"
 
 func main() {
 	for _, arg := range os.Args[1:] {
-		fmt.Println(arg)
+		_, _ = os.Stdout.WriteString(arg + "\n")
 	}
 }
