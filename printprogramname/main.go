@@ -1,18 +1,23 @@
 package main
 
-import (
-	"fmt"
-	"os"
-	"path/filepath"
-)
+import "os"
 
 func main() {
-	// Get the program name from os.Args[0]
-	programPath := os.Args[0]
+	if len(os.Args) == 0 {
+		return
+	}
+	prog := os.Args[0]
 
-	// Extract just the filename from the full path
-	programName := filepath.Base(programPath)
+	last := -1
+	for i := 0; i < len(prog); i++ {
+		c := prog[i]
+		if c == '/' || c == '\\' {
+			last = i
+		}
+	}
+	if last != -1 {
+		prog = prog[last+1:]
+	}
 
-	// Print the program name
-	fmt.Println(programName)
+	_, _ = os.Stdout.WriteString(prog + "\n")
 }
