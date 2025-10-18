@@ -1,14 +1,10 @@
-package piscine
+pacakge piscine
 
-import (
-	"unicode"
-)
-
-func IsAlpha(s string) bool {
-	for _, ch := range s {
-		if !(unicode.IsLetter(ch) || unicode.IsDigit(ch)) {
-			return false
-		}
-	}
-	return true
+func IsLower(s string) bool {
+    for _, char := range s {
+        if char < 'a' || char > 'z' {
+            return false
+        }
+    }
+    return true
 }
