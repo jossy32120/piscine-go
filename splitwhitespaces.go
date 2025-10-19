@@ -1,7 +1,23 @@
 package piscine
 
-import "strings"
+func SplitWhitespaces(s string) []string {
+	var result []string
+	var currentWord string
 
-func SplitWhiteSpaces(s string) []string {
-	return strings.Fields(s)
+	for _, char := range s {
+		if char == ' ' || char == '\t' || char == '\n' {
+			if currentWord != "" {
+				result = append(result, currentWord)
+				currentWord = ""
+			}
+		} else {
+			currentWord += string(char)
+		}
+	}
+
+	if currentWord != "" {
+		result = append(result, currentWord)
+	}
+
+	return result
 }
