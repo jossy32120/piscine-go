@@ -3,83 +3,87 @@ package main
 import (
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 )
 
-// Function to print the help message
-func printHelp() {
-	fmt.Println("--insert")
-	fmt.Println("  -i")
-	fmt.Println("\tThis flag inserts the string into the string passed as argument.")
-	fmt.Println("--order")
-	fmt.Println("  -o")
-	fmt.Println("\tThis flag will behave like a boolean, if it is called it will order the argument.")
-}
-
-// Bubble sort function to sort the characters in ASCII order
-func bubbleSort(s []rune) {
-	n := len(s)
-	for i := 0; i < n-1; i++ {
-		for j := 0; j < n-i-1; j++ {
-			if s[j] > s[j+1] {
-				s[j], s[j+1] = s[j+1], s[j]
-			}
-		}
-	}
-}
-
 func main() {
 	args := os.Args[1:]
-
-	// If no arguments or --help / -h flag is provided, print help
-	if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
+	
+	// If no arguments or help flag is provided
+	if len(args) == 0 || containsHelp(args) {
 		printHelp()
 		return
 	}
-
-	var insertString string
-	var orderFlag bool
+	
 	var inputString string
-
-	// Parse the flags and arguments
+	var insertValue string
+	var shouldOrder bool
+	
+	// Parse command line arguments
 	for i := 0; i < len(args); i++ {
-		switch args[i] {
-		case "--insert", "-i":
-			// The next argument should be the string to insert
-			if i+1 < len(args) {
-				insertString = args[i+1]
-				i++ // Skip the next argument as it's part of the flag
-			} else {
-				fmt.Println("Error: Missing string for --insert flag.")
-				return
+		arg := args[i]
+		
+		switch {
+		case strings.HasPrefix(arg, "--insert=") || strings.HasPrefix(arg, "-i="):
+			// Handle --insert=value or -i=value format
+			parts := strings.SplitN(arg, "=", 2)
+			if len(parts) == 2 {
+				insertValue = parts[1]
 			}
-		case "--order", "-o":
-			// If --order is present, set orderFlag to true
-			orderFlag = true
-		default:
-			// First non-flag argument will be treated as the input string
-			inputString = args[i]
+		case arg == "--insert" || arg == "-i":
+			// Handle --insert value or -i value format
+			if i+1 < len(args) {
+				insertValue = args[i+1]
+				i++ // Skip the next argument since we used it
+			}
+		case arg == "--order" || arg == "-o":
+			shouldOrder = true
+		case !strings.HasPrefix(arg, "-"):
+			// This is the main string argument (not a flag)
+			inputString = arg
 		}
 	}
-
-	// Apply --insert flag if present
-	if insertString != "" {
-		inputString = insertString + inputString
+	
+	// If we have an insert value, append it to the input string
+	if insertValue != "" {
+		inputString += insertValue
 	}
-
-	// Apply --order flag (sort string in ASCII order)
-	if orderFlag {
-		// Trim spaces from input before sorting
-		inputString = strings.TrimSpace(inputString)
-
-		// Convert string to a slice of runes (characters)
-		runes := []rune(inputString)
-		// Sort the slice of runes (ASCII order) using bubble sort
-		bubbleSort(runes)
-		// Convert back to string
-		inputString = string(runes)
+	
+	// If order flag is provided, sort the string
+	if shouldOrder {
+		inputString = sortString(inputString)
 	}
+	
+	// Output the result
+	if inputString != "" {
+		fmt.Println(inputString)
+	}
+}
 
-	// Print the result
-	fmt.Println(inputString)
+// containsHelp checks if help flag is in arguments
+func containsHelp(args []string) bool {
+	for _, arg := range args {
+		if arg == "--help" || arg == "-h" {
+			return true
+		}
+	}
+	return false
+}
+
+// sortString sorts a string by ASCII values
+func sortString(s string) string {
+	chars := strings.Split(s, "")
+	sort.Strings(chars)
+	return strings.Join(chars, "")
+}
+
+// printHelp displays the help message with proper formatting
+func printHelp() {
+	fmt.Println("--insert")
+	fmt.Println("  -i")
+	fmt.Println("\t This flag inserts the string into the string passed as argument.")
+	fmt.Println("--order")
+	fmt.Println("  -o")
+	fmt.Println("\t This flag will behave like a boolean, if it is called it will order the argument.")
 }
