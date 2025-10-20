@@ -17,10 +17,8 @@ func SplitWhiteSpaces(s string) []string {
 		}
 	}
 
-	// Add last word if it goes till end
 	if start != -1 {
 		words = append(words, s[start:])
 	}
-
 	return words
 }
