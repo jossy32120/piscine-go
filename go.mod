@@ -1,5 +1,5 @@
 module piscine
 
-go 1.22.0
+go 1.22
 
 require github.com/01-edu/z01 v0.0.0
