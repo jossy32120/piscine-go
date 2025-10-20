@@ -6,5 +6,6 @@ import (
 )
 
 func main() {
-	fmt.Printf("%#v\n", piscine.SplitWhiteSpaces("Hello how are you?"))
+	result := piscine.SplitWhiteSpaces("Hello  world\t\nGo")
+	fmt.Println(result)
 }
