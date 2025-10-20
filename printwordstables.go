@@ -1,9 +1,10 @@
 package piscine
 
-import "fmt"
-
 func PrintWordsTables(a []string) {
 	for _, word := range a {
-		fmt.Println(word)
+		for i := 0; i < len(word); i++ {
+			PrintRune(rune(word[i]))
+		}
+		PrintRune('\n')
 	}
 }
