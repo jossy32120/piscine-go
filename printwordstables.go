@@ -1,10 +1,12 @@
 package piscine
 
+import "github.com/01-edu/z01"
+
 func PrintWordsTables(a []string) {
 	for _, word := range a {
-		for i := 0; i < len(word); i++ {
-			PrintRune(rune(word[i]))
+		for _, char := range word {
+			z01.PrintRune(char)
 		}
-		PrintRune('\n')
+		z01.PrintRune('\n')
 	}
 }
