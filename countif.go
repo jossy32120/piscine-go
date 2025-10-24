@@ -9,3 +9,4 @@ func CountIf(f func(string) bool, tab []string) int {
 	}
 	return count
 }
+// Make sure this line ends with a newline (press Enter after the closing brace)
