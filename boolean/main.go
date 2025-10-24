@@ -18,8 +18,8 @@ func isEven(nbr int) bool {
 func main() {
 	lengthOfArg := len(os.Args) - 1 
 
-	EvenMsg := "I have an even number of arguments"
-	OddMsg := "I have an odd number of arguments"
+	EvenMsg :=
+	OddMsg := 
 
 	if isEven(lengthOfArg) {
 		printStr(EvenMsg)
