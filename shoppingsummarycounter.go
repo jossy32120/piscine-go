@@ -15,6 +15,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 				items = append(items, current)
 				current = ""
 			}
+			// Skip multiple spaces - don't add empty strings
 		} else {
 			current += string(char)
 		}
