@@ -1,36 +1,29 @@
 package piscine
 
-func ShoppingSummaryCounter(str string) map[string]int {
-	if str == "" {
-		return map[string]int{}
-	}
+import (
+	"fmt"
+	"strings"
+)
 
-	// Split the string manually
-	items := []string{}
-	current := ""
+func ShoppingSummaryCounter(input string) map[string]int {
+	// Split the input string by spaces
+	items := strings.Fields(input)
 
-	for _, char := range str {
-		if char == ' ' {
-			if current != "" {
-				items = append(items, current)
-				current = ""
-			}
-			// Skip multiple spaces - don't add empty strings
-		} else {
-			current += string(char)
-		}
-	}
+	// Create a map to count occurrences
+	counts := make(map[string]int)
 
-	// Don't forget the last item
-	if current != "" {
-		items = append(items, current)
-	}
-
-	// Count occurrences
-	summary := make(map[string]int)
+	// Loop through each item and increment its count
 	for _, item := range items {
-		summary[item]++
+		counts[item]++
 	}
 
-	return summary
+	return counts
+}
+
+func main() {
+	input := "Burger Burger Water Coffe    e Water Chips Carrot"
+	result := ShoppingSummaryCounter(input)
+
+	// Print the result
+	fmt.Println(result)
 }
