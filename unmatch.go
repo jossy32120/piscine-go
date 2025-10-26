@@ -1,21 +1,21 @@
 package piscine
 
 func Unmatch(a []int) int {
-	// Create a map to store the frequency of each element
-	freq := make(map[int]int)
+	// Create a map to count occurrences of each number
+	count := make(map[int]int)
 
-	// Count the occurrences of each element
+	// Count occurrences of each number
 	for _, num := range a {
-		freq[num]++
+		count[num]++
 	}
 
-	// Check if any element has an odd count
-	for num, count := range freq {
-		if count%2 != 0 {
-			return num // Return the first unmatched (odd count) element
+	// Find the number that appears an odd number of times
+	for num, freq := range count {
+		if freq%2 != 0 {
+			return num
 		}
 	}
 
-	// Return -1 if all elements have a pair
+	// If all numbers have pairs, return -1
 	return -1
 }
