@@ -1,36 +1,35 @@
 package piscine
 
-import (
-	"os"
-	"strconv"
-)
+import "github.com/01-edu/z01"
 
 func DescendComb() {
-	// Loop over two digits (from 99 to 0)
-	for i := 99; i >= 0; i-- {
-		for j := 99; j >= 0; j-- {
-			if i != j {
-				// Manually format the two numbers with leading zero if necessary
-				num1 := strconv.Itoa(i)
-				num2 := strconv.Itoa(j)
+	for i := 99; i >= 1; i-- {
+		for j := i - 1; j >= 0; j-- {
+			// Print the first number i
+			printTwoDigitNumber(i)
+			// Print a space
+			z01.PrintRune(' ')
+			// Print the second number j
+			printTwoDigitNumber(j)
 
-				// Ensure the strings are two digits long
-				if len(num1) < 2 {
-					num1 = "0" + num1
-				}
-				if len(num2) < 2 {
-					num2 = "0" + num2
-				}
-
-				// Write the combination followed by a comma and space, except after the last combination
-				if i != 1 || j != 0 {
-					// Use os.Stdout.Write to print the combination and the comma/space
-					os.Stdout.Write([]byte(num1 + " " + num2 + ", "))
-				} else {
-					// Last combination without the comma and space
-					os.Stdout.Write([]byte(num1 + " " + num2))
-				}
+			// Print a comma and space if it's not the last combination
+			if !(i == 1 && j == 0) {
+				z01.PrintRune(',')
+				z01.PrintRune(' ')
 			}
 		}
 	}
+}
+
+// Helper function to print a two-digit number
+func printTwoDigitNumber(n int) {
+	// Get tens place
+	tens := n / 10
+	// Get ones place
+	ones := n % 10
+
+	// Print the tens digit
+	z01.PrintRune(rune(tens + '0'))
+	// Print the ones digit
+	z01.PrintRune(rune(ones + '0'))
 }
