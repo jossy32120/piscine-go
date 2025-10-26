@@ -1,32 +1,33 @@
 package piscine
 
-import "fmt"
+import "strconv"
 
+// Function to manually format two-digit numbers and print them
 func DescendComb() {
-	var combinations []string
-
-	// Loop to generate all combinations
+	// Loop over two digits (from 99 to 0)
 	for i := 99; i >= 0; i-- {
 		for j := 99; j >= 0; j-- {
 			if i != j {
-				// Format the numbers to be two digits and store the combination
-				combinations = append(combinations, fmt.Sprintf("%02d %02d", i, j))
+				// Manually format the two numbers with leading zero if necessary
+				// Convert i and j to strings
+				num1 := strconv.Itoa(i)
+				num2 := strconv.Itoa(j)
+
+				// Ensure the strings are two digits long
+				if len(num1) < 2 {
+					num1 = "0" + num1
+				}
+				if len(num2) < 2 {
+					num2 = "0" + num2
+				}
+
+				// Print the combination followed by a comma and space, except after the last combination
+				if i != 1 || j != 0 {
+					print(num1 + " " + num2 + ", ")
+				} else {
+					print(num1 + " " + num2)
+				}
 			}
 		}
 	}
-
-	// Print all combinations joined by ", "
-	fmt.Println(fmt.Sprintf("%s", stringJoin(combinations, ", ")))
-}
-
-// Helper function to join strings with a separator
-func stringJoin(arr []string, separator string) string {
-	result := ""
-	for i, str := range arr {
-		if i > 0 {
-			result += separator
-		}
-		result += str
-	}
-	return result
 }
