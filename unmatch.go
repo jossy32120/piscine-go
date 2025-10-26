@@ -12,7 +12,7 @@ func Unmatch(a []int) int {
 	// Check if any element has an odd count
 	for num, count := range freq {
 		if count%2 != 0 {
-			return num
+			return num // Return the first unmatched (odd count) element
 		}
 	}
 
