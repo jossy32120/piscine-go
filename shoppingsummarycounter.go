@@ -1,3 +1,5 @@
+package piscine
+
 func ShoppingSummaryCounter(str string) map[string]int {
 	if str == "" {
 		return map[string]int{}
