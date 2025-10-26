@@ -1,31 +1,21 @@
 package piscine
 
-import "github.com/01-edu/z01"
-
 func JumpOver(str string) string {
-	if str == "" {
-		z01.PrintRune('\n')
+	if len(str) == 0 {
 		return "\n"
 	}
 
-	// Build the result string
-	var result []rune
+	result := ""
+
+	// Start from index 2 (3rd character) and take every 3rd character
 	for i := 2; i < len(str); i += 3 {
-		result = append(result, rune(str[i]))
+		result += string(str[i])
 	}
 
-	// If no third character
-	if len(result) == 0 {
-		z01.PrintRune('\n')
+	// If no third character was found, return newline
+	if result == "" {
 		return "\n"
 	}
 
-	// Print the result
-	for _, r := range result {
-		z01.PrintRune(r)
-	}
-	z01.PrintRune('\n')
-
-	// Return the string representation
-	return string(result) + "\n"
+	return result + "\n"
 }
