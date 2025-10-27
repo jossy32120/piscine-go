@@ -1,42 +1,39 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	if len(str) == 0 {
+	// Extract all non-space characters first
+	nonSpace := ""
+	for _, char := range str {
+		if char != ' ' {
+			nonSpace += string(char)
+		}
+	}
+
+	if len(nonSpace) < 5 {
 		return "Invalid Output\n"
 	}
 
 	result := ""
-	count := 0
-	skipNext := false
-	charsProcessed := 0
+	i := 0
 
-	for i := 0; i < len(str); i++ {
-		if str[i] == ' ' {
-			continue // skip spaces
+	for i < len(nonSpace) {
+		// Take 5 characters
+		if i+5 <= len(nonSpace) {
+			result += nonSpace[i : i+5]
+			i += 5
+		} else {
+			// If less than 5 characters remain, just add them
+			result += nonSpace[i:]
+			break
 		}
 
-		charsProcessed++
-
-		if skipNext {
-			skipNext = false
-			continue
-		}
-
-		result += string(str[i])
-		count++
-
-		if count == 5 {
-			if i+1 < len(str) { // Only add space if there are more characters
+		// Skip 1 character if available and add space if more characters remain
+		if i < len(nonSpace) {
+			i += 1 // skip one character
+			if i < len(nonSpace) {
 				result += " "
 			}
-			count = 0
-			skipNext = true
 		}
-	}
-
-	// Check if we have any valid 5-character groups
-	if charsProcessed < 5 {
-		return "Invalid Output\n"
 	}
 
 	return result + "\n"
