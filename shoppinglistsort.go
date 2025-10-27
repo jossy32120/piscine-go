@@ -1,9 +1,13 @@
 package piscine
 
 func ShoppingListSort(slice []string) []string {
-	// Create a copy of the slice to avoid modifying the original
-	result := make([]string, len(slice))
-	copy(result, slice)
+	// Create a new slice without using make or copy
+	result := []string{}
+
+	// Copy elements manually by appending
+	for i := 0; i < len(slice); i++ {
+		result = append(result, slice[i])
+	}
 
 	// Bubble sort by string length
 	n := len(result)
