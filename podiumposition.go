@@ -1,29 +1,31 @@
 package piscine
 
 func PodiumPosition(podium [][]string) [][]string {
-	// Create a new slice to hold the sorted result
-	result := make([][]string, len(podium))
+	// Since we can't use make, we'll rearrange the elements in place
+	result := [][]string{}
 
-	// Iterate through each position and place it in the correct index
-	for i := 0; i < len(podium); i++ {
-		// Extract the position string from the inner slice
-		positionStr := podium[i][0]
-
-		// Determine the correct index based on the position
-		var correctIndex int
-		switch positionStr {
-		case "1st Place":
-			correctIndex = 0
-		case "2nd Place":
-			correctIndex = 1
-		case "3rd Place":
-			correctIndex = 2
-		case "4th Place":
-			correctIndex = 3
+	// We know the order should be: 1st, 2nd, 3rd, 4th
+	// So we'll search for each position in order and build the result
+	for i := 1; i <= len(podium); i++ {
+		var positionStr string
+		switch i {
+		case 1:
+			positionStr = "1st Place"
+		case 2:
+			positionStr = "2nd Place"
+		case 3:
+			positionStr = "3rd Place"
+		case 4:
+			positionStr = "4th Place"
 		}
 
-		// Place the position in the correct index
-		result[correctIndex] = podium[i]
+		// Find this position in the input slice
+		for j := 0; j < len(podium); j++ {
+			if podium[j][0] == positionStr {
+				result = append(result, podium[j])
+				break
+			}
+		}
 	}
 
 	return result
