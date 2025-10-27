@@ -1,40 +1,46 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	// Extract all non-space characters first
-	nonSpace := ""
-	for _, char := range str {
-		if char != ' ' {
-			nonSpace += string(char)
-		}
-	}
-
-	if len(nonSpace) < 5 {
-		return "Invalid Output\n"
-	}
-
-	result := ""
+	runes := []rune(str)
+	n := len(runes)
 	i := 0
+	words := []string{}
 
-	for i < len(nonSpace) {
-		// Take 5 characters
-		if i+5 <= len(nonSpace) {
-			result += nonSpace[i : i+5]
-			i += 5
-		} else {
-			// If less than 5 characters remain, just add them
-			result += nonSpace[i:]
+	for {
+		wordRunes := []rune{}
+		// Collect 5 non-space characters
+		for i < n && len(wordRunes) < 5 {
+			if runes[i] != ' ' {
+				wordRunes = append(wordRunes, runes[i])
+			}
+			i++
+		}
+
+		if len(wordRunes) == 0 {
 			break
 		}
 
-		// Skip 1 character if available and add space if more characters remain
-		if i < len(nonSpace) {
-			i += 1 // skip one character
-			if i < len(nonSpace) {
-				result += " "
-			}
+		// If first word has less than 5 chars, return Invalid Output
+		if len(words) == 0 && len(wordRunes) < 5 {
+			return "Invalid Output\n"
+		}
+
+		words = append(words, string(wordRunes))
+
+		// Skip next character (if any)
+		if i < n {
+			i++
 		}
 	}
 
-	return result + "\n"
+	// Join words with space and add newline
+	output := ""
+	for idx, w := range words {
+		if idx > 0 {
+			output += " "
+		}
+		output += w
+	}
+	output += "\n"
+	return output
 }
